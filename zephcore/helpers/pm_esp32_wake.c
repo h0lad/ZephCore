@@ -47,6 +47,8 @@
 #include <driver/gpio.h>
 #include <hal/gpio_ll.h>
 #include <soc/gpio_struct.h>
+#include <soc/gpio_reg.h>
+#include <soc/soc.h>
 #include <esp_sleep.h>
 #include <esp_timer.h>
 #include <soc/soc_caps.h>
@@ -171,9 +173,9 @@ static void wake_state_exit(enum pm_state state)
 		gpio_ll_sleep_sel_en(&GPIO, p->num);
 		GPIO.pin[p->num].int_type = p->saved_type;
 		if (p->num < 32) {
-			GPIO.status_w1tc = bit;
+			gpio_ll_clear_intr_status(&GPIO, bit);
 		} else {
-			GPIO.status1_w1tc.val = bit;
+			gpio_ll_clear_intr_status_high(&GPIO, bit);
 		}
 		GPIO.pin[p->num].int_ena = p->saved_ena;
 
@@ -187,9 +189,11 @@ static void wake_state_exit(enum pm_state state)
 		}
 		if (p->saved_ena != 0 && p->saved_type != 0) {
 			if (p->num < 32) {
-				GPIO.status_w1ts = bit;
+				REG_WRITE(GPIO_STATUS_W1TS_REG, bit);
+#if SOC_GPIO_PIN_COUNT > 32
 			} else {
-				GPIO.status1_w1ts.val = bit;
+				REG_WRITE(GPIO_STATUS1_W1TS_REG, bit);
+#endif
 			}
 		}
 	}

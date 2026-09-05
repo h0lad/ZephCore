@@ -1,0 +1,11 @@
+# ZephCore board manifest — schema in zephcore/scripts/board_manifest.py
+target: solarmeshtasticnode/esp32c3
+capabilities:
+  light_sleep: true
+release:
+  roles: [companion, repeater]
+catalog:
+  device: "Solar Meshtastic Node"
+  maker: heltec
+  new: true
+  img: lora.svg
