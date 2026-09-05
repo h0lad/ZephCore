@@ -1,0 +1,9 @@
+# ZephCore board manifest — schema in zephcore/scripts/board_manifest.py
+target: loraharvesterbox/stm32wle5xx
+release:
+  roles: [companion, repeater]
+catalog:
+  device: "Lora Harvester Box"
+  maker: rak
+  new: true
+  img: lora.svg

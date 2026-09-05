@@ -557,7 +557,11 @@ static inline void initNodePrefs(NodePrefs* prefs) {
 	 * boards that have one, so 1 is the historical behaviour and the only safe
 	 * default -- 0 costs the FEM's RX gain (~16 dB on SKY66122). */
 	prefs->fem_rxgain = 1;
+#ifdef CONFIG_ZEPHCORE_LORA_RX_DUTY_CYCLE
+	prefs->rx_duty_cycle = 1;
+#else
 	prefs->rx_duty_cycle = 0;         // Default OFF — continuous RX for best reliability
+#endif
 	prefs->_reserved_apc_enabled = 0; // reserved (was APC), see NodePrefs
 	prefs->_reserved_apc_margin = 0;  // reserved (was APC), see NodePrefs
 	prefs->cad_auto = 1;              // Default ON — adaptive staircase acts on probe stats

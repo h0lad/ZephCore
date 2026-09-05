@@ -106,7 +106,7 @@ All of this is local behaviour. Nothing here changes the wire protocol, so mixed
 | ESP32 family | 17 | 14 |
 | nRF54L | 4 | 3 |
 | EFR32MG24 | 1 | 1 |
-| STM32WL | 1 | 1 |
+| STM32WL | 2 | 2 |
 | Native Linux (presets) | 3 | 3 |
 <!-- /boards -->
 
