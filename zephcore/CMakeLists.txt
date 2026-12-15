@@ -176,6 +176,12 @@ if(ZEPHCORE_PLATFORM MATCHES "^nrf5")
     zephcore_add_overlay(${_zc}/nrf_lfclk.overlay)
 endif()
 
+# Optional per-board role configuration.
+zephcore_board_file(_board_role_conf "${ZEPHCORE_BUILD_ROLE}.conf")
+if(_board_role_conf)
+    zephcore_add_conf("${_board_role_conf}")
+endif()
+
 # STM32WL companions use UART; give the transport exclusive ownership.
 if(ZEPHCORE_PLATFORM STREQUAL "stm32wl" AND ZEPHCORE_BUILD_ROLE STREQUAL "companion")
     zephcore_add_conf(${_zc}/serial_companion.conf)

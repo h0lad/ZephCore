@@ -11,6 +11,10 @@
 #include <zephyr/dt-bindings/gpio/espressif-esp32-gpio.h>
 
 / {
+	chosen {
+		zephcore,companion-uart = &uart0;
+	};
+
 	aliases {
 		lora0 = &lora;
 	};

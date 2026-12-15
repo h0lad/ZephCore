@@ -1,6 +1,7 @@
 # ZephCore board manifest — schema in zephcore/scripts/board_manifest.py
 target: solarmeshtasticnode/esp32c3
 capabilities:
+  ble_ota: false
   light_sleep: true
 release:
   roles: [companion, repeater]
