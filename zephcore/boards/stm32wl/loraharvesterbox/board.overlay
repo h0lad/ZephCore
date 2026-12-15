@@ -7,11 +7,11 @@
 #include <zephyr/dt-bindings/adc/adc.h>
 
 / {
-	/* Battery ADC: PB3 = ADC1_IN2, ~2.78:1 divider.
+	/* Battery ADC: PB3 = ADC1_IN2, 2:1 divider (MeshCore VBAT_DIVIDER=2).
 	 * Calibrate with `set adc.multiplier target <mV>`. */
 	zephyr,user {
 		io-channels = <&adc1 2>;
-		vbat-mv-multiplier = <9166>;
+		vbat-mv-multiplier = <6600>;
 	};
 };
 
