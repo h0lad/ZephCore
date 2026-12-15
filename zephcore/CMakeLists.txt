@@ -176,6 +176,11 @@ if(ZEPHCORE_PLATFORM MATCHES "^nrf5")
     zephcore_add_overlay(${_zc}/nrf_lfclk.overlay)
 endif()
 
+# STM32WL companions use UART; give the transport exclusive ownership.
+if(ZEPHCORE_PLATFORM STREQUAL "stm32wl" AND ZEPHCORE_BUILD_ROLE STREQUAL "companion")
+    zephcore_add_conf(${_zc}/serial_companion.conf)
+endif()
+
 # ---- Auto-included per-role features (ESP32 only today) ----
 if(ZEPHCORE_PLATFORM STREQUAL "esp32")
     # CPU clock. Espressif parts idle in the tens of mA (WAITI gates the core

@@ -7,6 +7,10 @@
 #include <zephyr/dt-bindings/adc/adc.h>
 
 / {
+	chosen {
+		zephcore,companion-uart = &usart1;
+	};
+
 	/* Battery ADC: PB3 = ADC1_IN2, 2:1 divider (MeshCore VBAT_DIVIDER=2).
 	 * Calibrate with `set adc.multiplier target <mV>`. */
 	zephyr,user {
